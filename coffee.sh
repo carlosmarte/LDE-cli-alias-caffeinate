@@ -1,4 +1,11 @@
 alias coffee_one_hour="caffeinate -u -t 3600 &"  # keeps system awake for 1 hour
+alias coffee_two_hours="caffeinate -u -t 7200 &"  # keeps system awake for 2 hours
+alias coffee_five_hours="caffeinate -u -t 18000 &"  # keeps system awake for 5 hours
+alias coffee_ten_hours="caffeinate -u -t 36000 &"  # keeps system awake for 10 hours
+alias coffee_fifteen_hours="caffeinate -u -t 54000 &"  # keeps system awake for 15 hours
+alias coffee_one_day="caffeinate -u -t 86400 &"  # keeps system awake for 1 day
+alias coffee_two_days="caffeinate -u -t 172800 &"  # keeps system awake for 2 days
+alias coffee_three_days="caffeinate -u -t 259200 &"  # keeps system awake for 3 days
 alias coffee_no_idle_sleep="caffeinate -i"   # keeps system awake until the command is terminated
 alias coffee_no_sleep="caffeinate -d"   # keeps system awake until the command is terminated
 alias coffee_awake="caffeinate"   # keeps system awake until the command is terminated

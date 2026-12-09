@@ -8,6 +8,13 @@ remote session runs. All aliases are prefixed `coffee_` and live in a single fil
 | Alias | Runs | What it does |
 |---|---|---|
 | `coffee_one_hour` | `caffeinate -u -t 3600 &` | Keeps the system awake for 1 hour, in the background. |
+| `coffee_two_hours` | `caffeinate -u -t 7200 &` | Keeps the system awake for 2 hours, in the background. |
+| `coffee_five_hours` | `caffeinate -u -t 18000 &` | Keeps the system awake for 5 hours, in the background. |
+| `coffee_ten_hours` | `caffeinate -u -t 36000 &` | Keeps the system awake for 10 hours, in the background. |
+| `coffee_fifteen_hours` | `caffeinate -u -t 54000 &` | Keeps the system awake for 15 hours, in the background. |
+| `coffee_one_day` | `caffeinate -u -t 86400 &` | Keeps the system awake for 1 day, in the background. |
+| `coffee_two_days` | `caffeinate -u -t 172800 &` | Keeps the system awake for 2 days, in the background. |
+| `coffee_three_days` | `caffeinate -u -t 259200 &` | Keeps the system awake for 3 days, in the background. |
 | `coffee_no_idle_sleep` | `caffeinate -i` | Prevents idle sleep until you press `Ctrl-C`. |
 | `coffee_no_sleep` | `caffeinate -d` | Prevents the display from sleeping until you press `Ctrl-C`. |
 | `coffee_awake` | `caffeinate` | Prevents idle sleep (default assertion) until you press `Ctrl-C`. |

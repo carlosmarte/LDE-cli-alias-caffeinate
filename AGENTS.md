@@ -83,7 +83,7 @@ Run in a fresh zsh so the user's current shell is not affected:
 zsh -ic 'alias | grep -c coffee_'
 ```
 
-Expect `9`. Then tell the user to run `source ~/.zshrc` or open a new terminal, and show them
+Expect `16`. Then tell the user to run `source ~/.zshrc` or open a new terminal, and show them
 `coffee_one_hour` and `coffee_crash` as the two aliases to try first.
 
 ### Summary of guard rails
