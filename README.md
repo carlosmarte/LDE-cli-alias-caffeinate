@@ -30,19 +30,24 @@ Aliases ending in `&` return immediately and keep running in the background. Sto
 ## Install
 
 The aliases are sourced from `~/.zshrc`. The recommended location for the file is
-`/Users/Shared/LDE/cli-aliases/coffee.sh` so it is shared across users on the machine, but any
-path works.
+`/Users/Shared/LDE/cli-aliases/coffee.sh` so it is shared across users on the machine.
+The loader below reads only that folder; to keep the file elsewhere, source it directly.
 
 ```sh
 mkdir -p /Users/Shared/LDE/cli-aliases
 curl -fsSL https://raw.githubusercontent.com/carlosmarte/LDE-cli-alias-caffeinate/main/coffee.sh \
   -o /Users/Shared/LDE/cli-aliases/coffee.sh
 
-# add once to ~/.zshrc
-cat >> ~/.zshrc <<'ZSH'
+# add the shared loader to ~/.zshrc, unless it is already there
+grep -qF '>>> LDE cli-aliases loader >>>' ~/.zshrc || cat >> ~/.zshrc <<'ZSH'
 
-# LDE-cli-alias-caffeinate aliases
-[ -f /Users/Shared/LDE/cli-aliases/coffee.sh ] && source /Users/Shared/LDE/cli-aliases/coffee.sh
+# >>> LDE cli-aliases loader >>>
+# Sources every LDE-cli-alias-* file; (N) = no error when the folder is empty or missing
+for _lde_alias_file in /Users/Shared/LDE/cli-aliases/*.sh(N); do
+  source "$_lde_alias_file"
+done
+unset _lde_alias_file
+# <<< LDE cli-aliases loader <<<
 ZSH
 
 source ~/.zshrc
@@ -52,6 +57,40 @@ Or, if you have this repo cloned, source it straight from the checkout:
 
 ```sh
 echo 'source /path/to/LDE-cli-alias-caffeinate/coffee.sh' >> ~/.zshrc
+```
+
+### The `~/.zshrc` loader
+
+One loader block in `~/.zshrc` serves every `LDE-cli-alias-*` repo. It sources each `*.sh` file in
+`/Users/Shared/LDE/cli-aliases/`, so adding another alias file needs no further `~/.zshrc` edit:
+
+```zsh
+# >>> LDE cli-aliases loader >>>
+# Sources every LDE-cli-alias-* file; (N) = no error when the folder is empty or missing
+for _lde_alias_file in /Users/Shared/LDE/cli-aliases/*.sh(N); do
+  source "$_lde_alias_file"
+done
+unset _lde_alias_file
+# <<< LDE cli-aliases loader <<<
+```
+
+> [!WARNING]
+> - **Add it once.** The block is shared by all `LDE-cli-alias-*` repos. Do not add one per repo.
+> - **Remove older single-file lines.** If `~/.zshrc` still has a line such as
+>   `[ -f /Users/Shared/LDE/cli-aliases/coffee.sh ] && source ...`, delete it, or the file loads twice.
+> - **Every `*.sh` file in the folder runs in every new terminal.** Keep only files you trust there,
+>   and do not make the folder writable by other users. Other file types are ignored.
+> - **Name clashes: the last file wins.** Files load in alphabetical order, so if two define the
+>   same name, the later filename takes effect.
+> - **Keep the files fast.** A command that runs while a file loads, such as `$(brew --prefix)` or
+>   `eval "$(tool init)"`, slows down every new terminal. Put it inside a function instead.
+> - **zsh only.** `(N)` is a syntax error in bash. In `~/.bashrc`, use the version below.
+
+```bash
+for _lde_alias_file in /Users/Shared/LDE/cli-aliases/*.sh; do
+  if [ -f "$_lde_alias_file" ]; then source "$_lde_alias_file"; fi
+done
+unset _lde_alias_file
 ```
 
 ### Installing with an AI agent
@@ -67,7 +106,7 @@ Re-run the `curl` command above to overwrite the file with the latest version, t
 
 ## Uninstall
 
-Remove the `source` line from `~/.zshrc` and delete the file:
+Delete the file. Leave the loader in `~/.zshrc`, because other `LDE-cli-alias-*` files use it:
 
 ```sh
 rm /Users/Shared/LDE/cli-aliases/coffee.sh
